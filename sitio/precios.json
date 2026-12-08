@@ -1,0 +1,8 @@
+{
+  "planes": [
+    { "horas": 6, "precio": 45000 },
+    { "horas": 8, "precio": 60000 },
+    { "horas": 12, "precio": 70000 }
+  ],
+  "adicionalFueraCircunvalacion": 7000
+}

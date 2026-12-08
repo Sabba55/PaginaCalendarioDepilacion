@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Disponibilidad del equipo</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Disponibilidad del equipo</h1>
+    <p id="aviso" role="status">Cargando fechas…</p>
+  </header>
+
+  <section class="panel">
+    <nav>
+      <button type="button" id="anterior" aria-label="Mes anterior">‹</button>
+      <h2 id="titulo"></h2>
+      <button type="button" id="siguiente" aria-label="Mes siguiente">›</button>
+    </nav>
+    <div class="grilla" id="grilla"></div>
+    <div class="cargando" id="cargando" role="status" aria-label="Cargando fechas"><span class="spinner"></span></div>
+    <div class="leyenda">
+      <span><i></i>Libre</span>
+      <span><i class="ocupado"></i>Ocupado</span>
+      <span><i class="bloqueado"></i>No disponible</span>
+    </div>
+    <p id="ayuda">Tocá un día libre para elegirlo.</p>
+  </section>
+
+  <form class="panel" id="formulario">
+    <h2>Pedí tu turno de alquiler</h2>
+    <div class="campo fecha-elegida">
+      <span>Fecha: <strong id="fechaElegida">Seleccionala en el calendario</strong></span>
+      <button type="button" id="quitarFecha" aria-label="Quitar fecha elegida" hidden>✕</button>
+    </div>
+
+    <label class="campo">Nombre
+      <input name="nombre" required maxlength="60" autocomplete="name">
+    </label>
+
+    <label class="campo">Barrio o dirección aproximada
+      <input name="zona" required maxlength="100">
+    </label>
+
+    <label class="campo">Horas
+      <select name="horas" required></select>
+    </label>
+
+    <fieldset class="campo">
+      <legend>¿Estás fuera del anillo de circunvalación?</legend>
+      <div class="opciones">
+        <label><input type="radio" name="fuera" value="no" checked><span>No</span></label>
+        <label><input type="radio" name="fuera" value="si"><span>Sí</span></label>
+      </div>
+      <small id="notaAdicional"></small>
+    </fieldset>
+
+    <label class="campo">Comentarios (opcional)
+      <textarea name="comentarios" rows="2" maxlength="300"></textarea>
+    </label>
+
+    <p class="total">Total estimado: <strong id="total">—</strong></p>
+    
+    <div class="acciones">
+      <button type="submit" class="enviar">Enviar por WhatsApp</button>
+      <button type="button" id="reiniciar" class="reiniciar" aria-label="Reiniciar formulario" title="Reiniciar formulario">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7"/>
+          <path d="M3 4v5h5"/>
+        </svg>
+      </button>
+    </div>
+
+    <p id="error" role="alert"></p>
+  </form>
+  <dialog id="confirmar">
+    <h2>¿Estás seguro de enviar?</h2>
+    <p id="resumenConfirmar"></p>
+    <div class="acciones">
+      <button type="button" id="cancelarEnvio" class="cancelar">Cancelar</button>
+      <button type="button" id="confirmarEnvio" class="enviar">Sí, enviar</button>
+    </div>
+  </dialog>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
