@@ -6,7 +6,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); padding: 16px; }
 main { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
-h1 { font-size: 1.4rem; }
+h1 { font-size: 1.4rem; padding: 4px 0 20px;}
+header { text-align: center; padding: 8px 0 12px; }
 h2 { font-size: 1.15rem; }
 #aviso, #ayuda, small { color: var(--suave); font-size: .85rem; }
 .panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; padding: 12px; min-width: 0; }
@@ -72,6 +73,13 @@ dialog::backdrop { background: rgba(0, 0, 0, .65); }
 dialog h2 { margin-bottom: 8px; }
 dialog p { color: var(--suave); margin-bottom: 18px; }
 .cancelar { flex: 1; min-height: 48px; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; margin-top: 12px; }
+.tarjeta { display: grid; gap: 4px; text-align: center; padding: 16px 8px; background: var(--libre); border: 1px solid var(--borde); border-radius: 12px; }
+.tarjeta .horas { color: var(--suave); font-size: .9rem; }
+.tarjeta strong { font-size: 1.2rem; }
+
+@media (min-width: 720px) { .tarjeta strong { font-size: 1.6rem; } }
 
 @media (min-width: 720px) { .dia { min-height: 84px; font-size: 1.25rem; } }
 

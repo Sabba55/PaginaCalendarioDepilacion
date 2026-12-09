@@ -180,8 +180,18 @@ async function cargarPrecios() {
     }
     $('notaAdicional').textContent =
       'Fuera de circunvalación tiene un costo adicional de ' + pesos(precios.adicionalFueraCircunvalacion) + '.';
+
+    for (const p of precios.planes) {
+      const tarjeta = $('tarjetas').appendChild(document.createElement('div'));
+      tarjeta.className = 'tarjeta';
+      tarjeta.appendChild(document.createElement('span')).className = 'horas';
+      tarjeta.appendChild(document.createElement('strong'));
+      tarjeta.querySelector('.horas').textContent = p.horas + ' hs';
+      tarjeta.querySelector('strong').textContent = pesos(p.precio);
+    }
   } catch {
     $('error').textContent = 'No se pudieron cargar los precios. Probá recargar la página.';
+    $('precios').hidden = true;   
   }
 }
 
