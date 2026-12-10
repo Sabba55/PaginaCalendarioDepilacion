@@ -184,8 +184,9 @@ async function cargarPrecios() {
     for (const p of precios.planes) {
       const tarjeta = $('tarjetas').appendChild(document.createElement('div'));
       tarjeta.className = 'tarjeta';
-      tarjeta.appendChild(document.createElement('span')).className = 'horas';
-      tarjeta.appendChild(document.createElement('strong'));
+      tarjeta.innerHTML =
+        '<span class="fila"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="horas"></span></span>' +
+        '<strong></strong>';
       tarjeta.querySelector('.horas').textContent = p.horas + ' hs';
       tarjeta.querySelector('strong').textContent = pesos(p.precio);
     }

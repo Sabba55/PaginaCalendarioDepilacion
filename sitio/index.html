@@ -4,25 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#DDE3D5">
   <title>Disponibilidad del equipo</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+
+<!-- Íconos (se reutilizan con <svg class="ico"><use href="#i-nombre"/></svg>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></symbol>
+</svg>
+
 <main>
   <header>
     <h1>Disponibilidad del equipo</h1>
-    <section class="panel" id="precios">
-      <h2>Precios</h2>
-      <div class="tarjetas" id="tarjetas"></div>
-    </section>
     <p id="aviso" role="status"></p>
   </header>
 
+  <section class="panel" id="precios">
+    <h2 class="titulo"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span>Precios</h2>
+    <div class="tarjetas" id="tarjetas"></div>
+  </section>
+
   <section class="panel">
     <nav>
-      <button type="button" id="anterior" aria-label="Mes anterior">‹</button>
-      <h2 id="titulo"></h2>
-      <button type="button" id="siguiente" aria-label="Mes siguiente">›</button>
+      <button type="button" id="anterior" aria-label="Mes anterior"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <div class="mes">
+        <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <h2 id="titulo"></h2>
+      </div>
+      <button type="button" id="siguiente" aria-label="Mes siguiente"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
     </nav>
     <div class="grilla" id="grilla"></div>
     <div class="cargando" id="cargando" role="status" aria-label="Cargando fechas"><span class="spinner"></span></div>
@@ -35,26 +60,31 @@
   </section>
 
   <form class="panel" id="formulario">
-    <h2>Pedí tu turno de alquiler</h2>
-    <div class="campo fecha-elegida">
-      <span>Fecha: <strong id="fechaElegida">Seleccionala en el calendario</strong></span>
-      <button type="button" id="quitarFecha" aria-label="Quitar fecha elegida" hidden>✕</button>
+    <h2 class="titulo"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-calendar-check"/></svg></span>Pedí tu turno de alquiler</h2>
+
+    <div class="fecha-elegida">
+      <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+      <span>Fecha: <strong id="fechaElegida">elegila en el calendario</strong></span>
+      <button type="button" id="quitarFecha" aria-label="Quitar fecha elegida" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
 
-    <label class="campo">Nombre
+    <label class="campo">
+      <span class="etiqueta"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Nombre</span>
       <input name="nombre" required maxlength="60" autocomplete="name">
     </label>
 
-    <label class="campo">Barrio o dirección aproximada
+    <label class="campo">
+      <span class="etiqueta"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Barrio o dirección aproximada</span>
       <input name="zona" required maxlength="100">
     </label>
 
-    <label class="campo">Horas
+    <label class="campo">
+      <span class="etiqueta"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Horas</span>
       <select name="horas" required></select>
     </label>
 
     <fieldset class="campo">
-      <legend>¿Estás fuera del anillo de circunvalación?</legend>
+      <legend><span class="etiqueta"><svg class="ico" aria-hidden="true"><use href="#i-nav"/></svg>¿Estás fuera del anillo de circunvalación?</span></legend>
       <div class="opciones">
         <label><input type="radio" name="fuera" value="no" checked><span>No</span></label>
         <label><input type="radio" name="fuera" value="si"><span>Sí</span></label>
@@ -62,24 +92,26 @@
       <small id="notaAdicional"></small>
     </fieldset>
 
-    <label class="campo">Comentarios (opcional)
+    <label class="campo">
+      <span class="etiqueta"><svg class="ico" aria-hidden="true"><use href="#i-msg"/></svg>Comentarios (opcional)</span>
       <textarea name="comentarios" rows="2" maxlength="300"></textarea>
     </label>
 
-    <p class="total">Total estimado: <strong id="total">—</strong></p>
-    
+    <p class="total">
+      <svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>
+      <span>Total estimado</span>
+      <strong id="total">—</strong>
+    </p>
+
     <div class="acciones">
-      <button type="submit" class="enviar">Enviar por WhatsApp</button>
+      <button type="submit" class="enviar"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
       <button type="button" id="reiniciar" class="reiniciar" aria-label="Reiniciar formulario" title="Reiniciar formulario">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 12a9 9 0 1 0 3-6.7"/>
-          <path d="M3 4v5h5"/>
-        </svg>
+        <svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>
       </button>
     </div>
-
     <p id="error" role="alert"></p>
   </form>
+
   <dialog id="confirmar">
     <h2>¿Estás seguro de enviar?</h2>
     <p id="resumenConfirmar"></p>
@@ -89,6 +121,7 @@
     </div>
   </dialog>
 </main>
+
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
