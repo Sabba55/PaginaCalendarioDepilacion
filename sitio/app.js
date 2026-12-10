@@ -212,15 +212,17 @@ formulario.onsubmit = (evento) => {
     : 'No';
 
   mensajePendiente = [
-    'Hola! Quiero alquilar el equipo.',
-    '*Fecha:* ' + fechaLarga(elegida),
-    '*Nombre:* ' + nombre,
-    '*Zona:* ' + zona,
-    '*Horas:* ' + formulario.horas.value + ' hs',
-    '*Fuera de circunvalación:* ' + fuera,
-    comentarios && '*Comentarios:* ' + comentarios,
-    '*Total estimado:* ' + pesos(calcularTotal())
-  ].filter(Boolean).join('\n');
+    '👋 Hola! Quiero alquilar el equipo.',
+    '',
+    '📅 *Fecha:* ' + fechaLarga(elegida),
+    '👤 *Nombre:* ' + nombre,
+    '📍 *Zona:* ' + zona,
+    '⏱️ *Horas:* ' + formulario.horas.value + ' hs',
+    '🚗 *Fuera de circunvalación:* ' + fuera,
+    comentarios ? '💬 *Comentarios:* ' + comentarios : null,
+    '',
+    '💰 *Total estimado:* ' + pesos(calcularTotal())
+  ].filter((linea) => linea !== null).join('\n');
 
   $('resumenConfirmar').textContent = fechaLarga(elegida) + ' · ' + pesos(calcularTotal());
   $('confirmar').showModal();
