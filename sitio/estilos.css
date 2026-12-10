@@ -79,6 +79,8 @@ dialog p { color: var(--suave); margin-bottom: 18px; }
 .tarjeta .horas { color: var(--suave); font-size: .9rem; }
 .tarjeta strong { font-size: 1.2rem; }
 
+#aviso:empty { display: none; }
+
 @media (min-width: 720px) { .tarjeta strong { font-size: 1.6rem; } }
 
 @media (min-width: 720px) { .dia { min-height: 84px; font-size: 1.25rem; } }
